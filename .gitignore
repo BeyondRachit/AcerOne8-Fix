@@ -1,0 +1,12 @@
+*.log
+reports/
+diagnostic-*.txt
+*.img
+*.img.*
+*.bin
+*.key
+*.pem
+*.env
+.env*
+device-backups/
+stock-backups/

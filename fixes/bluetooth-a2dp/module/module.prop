@@ -1,0 +1,6 @@
+id=acerone8_bt_a2dp_fix
+name=Acer One 8 GSI Bluetooth A2DP Fix
+version=4.0-safe
+versionCode=40
+author=Local recovery toolkit
+description=Safe MediaTek/PHH A2DP route fix verified on Acer One 8 T4-82L-G2 Android 16 GSI. No overlays or system-file replacement.
