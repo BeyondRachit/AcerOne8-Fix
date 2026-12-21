@@ -3,11 +3,11 @@
 ## Installation
 
 1. Check the tablet model, Android 16 Infinity GSI and PHH Settings. The installer checks the vendor model and device, Android SDK 36, the infinity_gsi-user build flavor and the PHH package on user 0.
-2. Keep a working recovery path. Choose [v4.4](../../releases/AcerOne8-A2DP-v4.4-local.zip) for the reboot-tested build or [v5.0-rc1](../../releases/AcerOne8-A2DP-v5.0-rc1.zip) to test the new diagnostics.
-3. In Magisk open **Modules → Install from storage**, select the module ZIP and reboot. Use the same steps to update v4.4 in place. Both versions have the same ID. Do not install the GitHub source archive or use Direct Install.
+2. Download the [v5.0-rc1 module ZIP](../../releases/AcerOne8-A2DP-v5.0-rc1.zip). Keep a working recovery path.
+3. In Magisk open **Modules → Install from storage**, select the module ZIP and reboot. Do not install the GitHub source archive or use Direct Install.
 4. Connect the headset, check media volume at a low level and play a short clip. If sound stays on the speaker, wait up to a minute. Inspect the result with **Modules → Action**.
 
-**Original v4 users** should review the original persistent PHH and Bluetooth settings before removal. The legacy uninstaller deletes keys and cannot recover original values. Use an existing pre-v4 backup or your ROM maintainer's guidance if settings matter. v5 refuses an in-place installation over the legacy uninstall script. Once legacy removal and a reboot are complete, install the new ZIP. Do not guess missing values.
+**Legacy installations.** If the installer detects an older uninstall script, review your Bluetooth settings before removal. That script can delete existing preferences. Use a known backup or consult your ROM maintainer before migrating.
 
 ## v5 decisions
 
@@ -35,4 +35,4 @@ Check STREAM_MUSIC in dumpsys audio for bt_a2dp. A route is evidence of Android'
 
 ### Rollback
 
-Disable or remove v5 in Magisk and reboot. For the previous behavior, install the v4.4 ZIP through Magisk and reboot. Runtime selector changes expire on reboot. A Bluetooth refresh may interrupt accessories. No factory reset or boot flashing is needed.
+Disable or remove v5 in Magisk and reboot. Runtime selector changes expire on reboot. A Bluetooth refresh may interrupt accessories. No factory reset or boot flashing is needed.
