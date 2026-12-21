@@ -1,22 +1,18 @@
 #!/system/bin/sh
-
-TAG="acerone8_bt_a2dp_fix"
-
-until [ "$(getprop sys.boot_completed)" = "1" ]; do
-  sleep 3
+MODDIR=${0%/*}
+. "$MODDIR/common.sh" || exit 1
+i=0
+while [ "$(getprop sys.boot_completed)" != 1 ]; do
+  [ "$i" -lt 120 ] || exit 1
+  sleep 2
+  i=$((i+1))
 done
-
-model="$(getprop ro.product.model)"
-product="$(getprop ro.product.device)"
-if [ "$model" != "Acer One 8 T4-82L-G2" ] && [ "$product" != "AcerOne8T4-82L-G2" ]; then
-  log -t "$TAG" "Model mismatch; no changes applied"
-  exit 0
-fi
-
-resetprop -p persist.sys.phh.disable_a2dp_offload 0
-resetprop -p persist.sys.bt.unsupport.features 00000000
-resetprop -p persist.sys.bt.unsupport.states 00000000
-resetprop -p persist.sys.bt.unsupport.stdfeatures 000001
-settings put global bluetooth_disable_a2dp_offload 0
-
-log -t "$TAG" "Safe A2DP properties applied; no automatic Bluetooth restart"
+compatible && enabled || exit 1
+log -t AcerOne8 "A2DP monitor ready"
+# Only timestamps leave the filter. No polling, no address or device name saved.
+events | while read -r stamp; do
+  enabled || break
+  fresh "$stamp" || continue
+  sleep 5
+  recover "$stamp" auto | while read -r status; do log -t AcerOne8 "$status"; done
+done
