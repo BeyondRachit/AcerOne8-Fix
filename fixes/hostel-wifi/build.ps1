@@ -68,7 +68,7 @@ if (-not (Test-Path $KeyStore)) {
         -keyalg RSA -validity 10000 -dname 'CN=Hostel WiFi'
     if ($LASTEXITCODE) { throw 'keytool failed' }
 }
-if (-not $Out) { $Out = Join-Path $repo 'releases\HostelWiFi-v1.0.0.apk' }
+if (-not $Out) { $Out = Join-Path $repo 'releases\HostelWiFi-v1.1.0.apk' }
 New-Item -Force -ItemType Directory $work | Out-Null
 New-Item -Force -ItemType Directory (Split-Path $Out -Parent) | Out-Null
 

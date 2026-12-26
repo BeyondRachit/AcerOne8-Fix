@@ -5,7 +5,7 @@ Verified fixes and utilities for **Acer One 8 T4-82L-G2** running Android 16 Inf
 | Item | Download | Details |
 | --- | --- | --- |
 | Bluetooth audio fix (Magisk module) | [`AcerOne8-A2DP-v5.0-rc1.zip`](releases/AcerOne8-A2DP-v5.0-rc1.zip) | [Installation and troubleshooting](fixes/bluetooth-a2dp/README.md) |
-| MIET Hostel WiFi app (Android APK) | [`HostelWiFi-v1.0.0.apk`](releases/HostelWiFi-v1.0.0.apk) | [Features, setup and build](fixes/hostel-wifi/README.md) |
+| MIET Hostel WiFi app (Android APK) | [`HostelWiFi-v1.1.0.apk`](releases/HostelWiFi-v1.1.0.apk) | [Features, setup and build](fixes/hostel-wifi/README.md) · [dedicated repo](https://github.com/BeyondRachit/MIET-Hostel-WiFi) |
 
 [SHA-256 checksums](releases/SHA256SUMS) · [MIT license](LICENSE)
 
