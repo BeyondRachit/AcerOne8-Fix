@@ -7,7 +7,7 @@ root = Path(__file__).resolve().parent
 module = root / "fixes/bluetooth-a2dp/module"
 out = root / "releases"
 out.mkdir(exist_ok=True)
-archive = out / "AcerOne8-A2DP-v5.0-rc1.zip"
+archive = out / "AcerOne8-A2DP-v5.1-universal.zip"
 names = ["LICENSE", "action.sh", "common.sh", "customize.sh", "module.prop", "service.sh"]
 with ZipFile(archive, "w") as z:
     for name in names:

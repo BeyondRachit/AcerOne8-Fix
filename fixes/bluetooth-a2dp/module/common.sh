@@ -3,21 +3,26 @@ HAL=persist.bluetooth.system_audio_hal.enabled
 STATE=/dev/acerone8_a2dp_v5
 PATTERN='APM failed to make available A2DP device'
 compatible() {
-  [ "$(getprop ro.product.vendor.model)" = "Acer One 8 T4-82L-G2" ] &&
-  [ "$(getprop ro.product.vendor.device)" = AcerOne8T4-82L-G2 ] &&
-  [ "$(getprop ro.build.version.sdk)" = 36 ] &&
-  [ "$(getprop ro.build.flavor)" = infinity_gsi-user ] &&
-  pm list packages --user 0 me.phh.treble.app 2>/dev/null | grep -Fxq 'package:me.phh.treble.app'
+  vmodel=$(getprop ro.product.vendor.model)
+  pmodel=$(getprop ro.product.model)
+  vdev=$(getprop ro.product.vendor.device)
+  pdev=$(getprop ro.product.device)
+  if [ "$vmodel" = "Acer One 8 T4-82L-G2" ] || [ "$pmodel" = "Acer One 8 T4-82L-G2" ]; then
+    [ "$vdev" = AcerOne8T4-82L-G2 ] || [ "$pdev" = AcerOne8T4-82L-G2 ]
+    return $?
+  fi
+  return 1
 }
 enabled() {
   [ ! -e "$MODDIR/disable" ] && [ ! -e "$MODDIR/remove" ]
 }
 audio_state() {
   dumpsys audio | awk '
-  /mAudioModeOwner:.*mMode=/ {mode=($0 ~ /mMode=MODE_NORMAL,/ ? 1 : 2)}
+  /mAudioModeOwner:.*mMode=/ {mode=($0 ~ /mMode=MODE_NORMAL([^A-Z0-9_]|$)/ ? 1 : 2)}
   /^[[:space:]-]*STREAM_MUSIC:/ {music=1; next}
-  music && /Muted:/ {mute=$2}
-  music && /Devices:/ {
+  music && /^[[:space:]-]*STREAM_/ {music=0}
+  music && /^[[:space:]]*Muted:[[:space:]]*(true|false)([[:space:]]|$)/ {mute=$2}
+  music && /^[[:space:]]*Devices:/ {
     if ($0 ~ /bt_a2dp/) route="bt"
     else if ($2 ~ /^speaker(\([^)]*\))?$/ && NF==2) route="speaker"
     else route="other"
@@ -31,7 +36,7 @@ audio_state() {
   }'
 }
 a2dp_connected() {
-  dumpsys bluetooth_manager | awk '/Profile:/{a=($2=="A2dpService")} a && /mConnectionState: STATE_CONNECTED/{ok=1} END{exit !ok}'
+  dumpsys bluetooth_manager | awk '/Profile:/{a=($2=="A2dpService")} a && /mConnectionState: STATE_CONNECTED([^A-Z0-9_]|$)/{ok=1} END{exit !ok}'
 }
 events() {
   logcat "$@" -b system -b main -v epoch -e "$PATTERN" -s AS.AudioDeviceInventory:E 2>/dev/null |
@@ -94,7 +99,7 @@ recover() (
   previous=$(getprop "$HAL")
   case "$previous" in 0|1|false|true|'') ;; *) echo "Unknown HAL value. No change."; exit 1 ;; esac
   echo "$(uptime_s) $((count+1))" > "$STATE/history" || exit 1
-  if [ "$previous" != 0 ]; then
+  if [ "$previous" != 0 ] && [ "$previous" != false ]; then
     resetprop -n "$HAL" 0 && [ "$(getprop "$HAL")" = 0 ] || { echo "HAL selection failed."; exit 1; }
   fi
   # Avoid cycling if a late framework update solved it, or a call started.
