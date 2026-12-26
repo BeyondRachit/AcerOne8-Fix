@@ -10,3 +10,7 @@ diagnostic-*.txt
 .env*
 device-backups/
 stock-backups/
+*.jks
+*.keystore
+*.idsig
+fixes/hostel-wifi/build/

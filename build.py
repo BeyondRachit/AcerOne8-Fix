@@ -19,6 +19,6 @@ with ZipFile(archive, "w") as z:
 with ZipFile(archive) as z:
     assert z.testzip() is None and sorted(z.namelist()) == names
 checks = "".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
-                 for p in sorted(out.glob("*.zip")))
+                 for p in sorted(out.iterdir()) if p.suffix in (".zip", ".apk"))
 (out / "SHA256SUMS").write_bytes(checks.encode("ascii"))
 print(checks, end="")
