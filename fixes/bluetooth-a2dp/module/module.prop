@@ -1,6 +1,6 @@
 id=acerone8_bt_a2dp_fix
 name=Acer One 8 Bluetooth A2DP
-version=5.0-rc1
-versionCode=50
+version=5.1-universal
+versionCode=51
 author=BeyondRachit
-description=Infinity GSI Android 16. Checks A2DP failures before recovery. Action diagnoses media routing and repairs confirmed speaker fallback.
+description=Universal cross-OS build for Acer One 8 T4-82L-G2. Checks A2DP failures before recovery. Action diagnoses media routing and repairs confirmed speaker fallback.

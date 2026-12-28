@@ -16,10 +16,12 @@ logcat() { echo '1999999998.123  400 201  E AS.AudioDeviceInventory: APM failed 
 pm() { echo package:me.phh.treble.app; }
 getprop() {
   case "$1" in
-    ro.product.vendor.model) echo 'Acer One 8 T4-82L-G2' ;;
-    ro.product.vendor.device) echo AcerOne8T4-82L-G2 ;;
+    ro.product.vendor.model) echo "$vmodel" ;;
+    ro.product.model) echo "$pmodel" ;;
+    ro.product.vendor.device) echo "$vdev" ;;
+    ro.product.device) echo "$pdev" ;;
     ro.build.version.sdk) echo "$sdk" ;;
-    ro.build.flavor) echo infinity_gsi-user ;;
+    ro.build.flavor) echo "$flavor" ;;
     *) echo "$hal" ;;
   esac
 }
@@ -37,10 +39,11 @@ Profile: HeadsetService
   else
     echo "- STREAM_MUSIC:
    Muted: $mute
+   Muted Internally: false
    Devices: $route
 - STREAM_ALARM:
    Devices: speaker(2)
-  mAudioModeOwner: AudioModeInfo: mMode=MODE_$mode, mPid=0"
+  mAudioModeOwner: AudioModeInfo: mMode=MODE_$mode$mode_sep"
   fi
 }
 check_skip() {
@@ -49,12 +52,24 @@ check_skip() {
   [ ! -s "$calls" ] || { echo "Unexpected change in $1"; exit 1; }
   echo "PASS $1"
 }
-on=1; vol=5; mode=NORMAL; link=CONNECTED; mute=false; route='speaker(2)'; hal=true
-sdk=35
+on=1; vol=5; mode=NORMAL; mode_sep=', mPid=0'; link=CONNECTED; mute=false; route='speaker(2)'; hal=true
+vmodel='Acer One 8 T4-82L-G2'; pmodel='Acer One 8 T4-82L-G2'
+vdev=AcerOne8T4-82L-G2; pdev=AcerOne8T4-82L-G2
+flavor=infinity_gsi-user; sdk=36
+compatible; echo "PASS compatibility infinity"
+flavor=lineage_arm64_bgN4-userdebug; sdk=36
+compatible; echo "PASS compatibility lineage"
+flavor=aosp_arm64-user; sdk=33; pm() { :; }
+compatible; echo "PASS compatibility generic sdk33 no-phh"
+vmodel='Other'; pmodel='Other'
 if compatible; then exit 1; fi
-sdk=36; compatible; echo "PASS compatibility"
+vmodel='Acer One 8 T4-82L-G2'; pmodel='Acer One 8 T4-82L-G2'
+echo "PASS compatibility rejects wrong device"
 stamp=$(events -d)
 [ "$stamp" = 1999999998 ]; echo "PASS filtered timestamp"
+[ "$(audio_state)" = speaker ]; echo "PASS audio_state ignores Muted Internally"
+mode_sep=''; [ "$(audio_state)" = speaker ]; mode_sep=', mPid=0'; echo "PASS audio_state no comma"
+mute=true; [ "$(audio_state)" = muted ]; mute=false; echo "PASS audio_state muted with Muted Internally false"
 on=0; check_skip off; on=1
 link=DISCONNECTED; check_skip disconnected; link=CONNECTED
 mode=IN_CALL; check_skip call; mode=NORMAL
